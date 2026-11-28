@@ -1,39 +1,50 @@
 # FlappyUFO
 
-Your UFO is hit and you need to get back to your safe house, but in this journey many pillars are blocking your way!
-The game is tested on Sony Xperia S and it works fine on mobile devices.
+A small Unity game in the style of Flappy Bird: guide a damaged UFO past a series of pillars to get back to its safe house.
 
-Features:
-- Score and Highscore System
-- MainMenu
-- Customize the Pillar movement Speed
-- Customize the Space between Pillars
-- Mobile, PC, Web and ... Support
-- Easy to change Sprites
-- Ability to have Random Sky (background)
-- Easy to customize backgrounds
-- Easy to cusomize Pillars
-- Ability to have Random Pillars
+> **Legacy project.** FlappyUFO is a personal hobby project written in 2018 and preserved here for historical and educational purposes. It is **not actively maintained**, has not been updated since, and is provided as-is.
 
-- Gameover Screen
-- Customize area of gameplay
-- Custom Floor Texture
-- Learn how to use 3D Text for GameOver Screen
-- Customize all Player features and UFO Sprite
-- Learn how to use 2D Physics and Colliders
-- Death Animation
-- Demo Scene is also available in Package
+- **Original development year:** 2018
+- **Original Unity version:** 2018.1.0f2 (`ProjectSettings/ProjectVersion.txt`)
 
-The Sourcecode is well commented so you can easily learn how it works and customize with your fresh ideas.
+## Gameplay
 
-This game is working on Android, iOS, PC, MacOS.
+- Click the left mouse button (or tap on a touch device) to make the UFO jump.
+- Fly through the gaps between pillars to score points. Hitting a pillar or the ground ends the run.
+- The high score is stored locally with `PlayerPrefs`.
+- Medals (gold, silver, bronze) are awarded on the game-over screen depending on the score relative to the high score.
+- Other features: random pillar types, random sky background, scrolling floor, death animation, start / game-over / restart scenes.
+- `Esc` quits the application on scenes that use the `StartButton` script.
 
-Compile and Run Requirement: Unity3D v4.6.1f1 or above
+Pillar speed and spacing are public fields on the `PillarGenerator` component and can be changed in the Unity Inspector.
 
-How to run: Open up the Unity3D and then open this project, Select FlappyUFO > Scenes > Startup scene and press Play Button.
+## Opening the project
 
-Easy to setup and play, all codes are commented well so you can learn it easily.
+1. Install Unity. The project was created with **2018.1.0f2**. Other versions have not been tested; newer versions will likely prompt to upgrade the project, and some APIs used by the scripts (for example `Application.LoadLevel`) are obsolete in recent Unity releases.
+2. Clone this repository and open the folder as a project from Unity Hub.
+3. Open `Assets/FlappyUFO/Scenes/Startup.unity` and press **Play**.
 
-Tested on: Unity3D 2018.01.0f2
+The scenes in the build settings are `Startup`, `MainLevel` and `Restart`.
 
-Tested on: Unity3D 5
+The current state of this repository has not been built or run as part of the 2026 repository cleanup.
+
+## Repository layout
+
+```
+Assets/FlappyUFO/
+  GFX/        textures, sprites, materials, fonts
+  Models/     floor and sky meshes
+  Prefabs/    pillars, player, UI elements
+  Scenes/     Startup, MainLevel, Restart
+  Scripts/    C# gameplay scripts
+  SFX/        sound effect
+ProjectSettings/, Packages/   Unity project configuration
+```
+
+Unity-generated files (`Library/`, IDE project files, etc.) are not tracked; see `.gitignore`.
+
+## License and credits
+
+The source code and the original project content are released under the [MIT License](LICENSE), copyright (c) 2018 ShadowNoir.
+
+The provenance and licensing of some bundled assets (font, sound, sprites) has not been confirmed. See [ASSETS.md](ASSETS.md) before reusing or redistributing any asset.
